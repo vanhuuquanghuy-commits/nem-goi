@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ném gối diệt zombie</title>
+<meta name="claude:search" content="Game ném gối kiểu Angry Birds bằng tiếng Việt cho trẻ nhỏ. Người chơi kéo ná bắn gối vào đám zombie ngố trong 60 màn thuộc ba cảnh nhà, vườn và biển, được chấm 1 đến 3 sao và sưu tập 20 chiếc gối từ cùi bắp đến huyền thoại. Hình vẽ hoạt hình nhiều màu, chơi bằng ngón tay trên máy tính bảng.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ném gối"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f2785c">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b1b2e;--kem:#fff6e3;--do:#e0503f;--vang:#ffc928;--vangd:#c98a00;--xanh:#1c8f8a;--u:clamp(12px,min(2.1vw,3.1vh),20px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#f2785c;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{color-scheme:light;color:var(--ink);font:700 16px/1.35 "Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;position:fixed;inset:0}
+canvas#san{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.man{position:absolute;inset:0;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:.35em 1.3em;border-radius:18px;background:#fff;box-shadow:0 5px 0 #d8bfa0;font-weight:800;font-size:clamp(16px,var(--u),20px);line-height:1.15;transition:transform .08s,box-shadow .08s}
+.nut:active{transform:translateY(4px);box-shadow:0 1px 0 #d8bfa0}
+.chinh{background:var(--vang);box-shadow:0 6px 0 var(--vangd)}.chinh:active{box-shadow:0 2px 0 var(--vangd)}
+.tron{width:52px;height:52px;padding:0;border-radius:50%;flex:none}.tron svg{width:26px;height:26px}
+svg.i{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.sao{fill:#fff;fill-opacity:.45;stroke:#8a5a00;stroke-width:1.4;stroke-linejoin:round}.sao.co{fill:var(--vang);fill-opacity:1}
+/* Màn mở đầu */
+#nha{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+#nha .top{align-self:stretch;display:flex;justify-content:flex-end;gap:10px}
+h1{margin:0;text-align:center;font-weight:800;line-height:.92;font-size:clamp(46px,min(11vw,17vh),124px);color:#fff;-webkit-text-stroke:clamp(6px,1vw,12px) #7a2030;paint-order:stroke fill;text-shadow:0 .07em 0 #7a2030;transform:rotate(-2.5deg)}
+#nha .nuts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(14px,3.5vh,36px)}
+#choi{font-size:clamp(24px,min(4vw,6vh),38px);min-height:clamp(60px,11vh,84px);padding-inline:1.5em;border-radius:26px}
+#nha .nuts .nut:not(#choi){min-height:clamp(56px,10vh,78px);border-radius:24px}
+#nha .nuts img{width:42px;height:42px;margin:-6px 0}
+/* Khung lớn: bản đồ, kho gối, ba mẹ */
+.khung{display:flex;flex-direction:column;gap:12px}
+.dau{display:flex;align-items:center;gap:12px;flex:none}.dau h2{flex:1;margin:0;font-weight:800;font-size:clamp(24px,min(4vw,6vh),38px);line-height:1.05;color:#fff;-webkit-text-stroke:7px #7a2030;paint-order:stroke fill}
+.dem{display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:6px 16px 6px 10px;font-weight:800;font-size:18px;white-space:nowrap}.dem svg{width:26px}
+.tabs{display:flex;gap:10px;flex:none}.tabs button{flex:1;min-height:50px;border-radius:18px 18px 0 0;font-weight:800;font-size:clamp(16px,var(--u),20px);background:rgba(255,246,227,.72);margin-bottom:-12px;padding:4px 8px 14px}.tabs button[aria-selected=true]{background:var(--kem)}
+.giay{flex:1;min-height:0;background:var(--kem);border-radius:22px;padding:clamp(12px,2vw,24px);overflow:auto;-webkit-overflow-scrolling:touch}
+.tabs+.giay{border-radius:0 0 22px 22px;position:relative}
+.luoi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,16px);height:100%;grid-auto-rows:minmax(74px,1fr)}
+@media(min-aspect-ratio:17/10){.luoi{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.lv{border-radius:20px;background:var(--m);box-shadow:0 5px 0 var(--mt);color:#fff;font-weight:800;font-size:clamp(24px,3.6vw,38px);line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}
+.lv:active{transform:translateY(3px)}.lv i{display:flex}.lv i svg{width:clamp(14px,1.9vw,21px)}.lv:disabled{background:#e7d7bb;box-shadow:0 5px 0 #cdb992;color:#a68f68;cursor:default}.lv.moi{animation:nhun 1.1s infinite alternate ease-in-out}
+.lv .vm{position:absolute;top:-9px;width:34px}
+@keyframes nhun{to{transform:scale(1.07)}}
+/* Kho gối */
+.tui{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tui b{font-size:18px;margin-right:4px}.o{width:58px;height:58px;border-radius:16px;background:#fff;border:3px dashed #d8bfa0;display:grid;place-items:center}.o img{width:50px}.o.co{border-style:solid;border-color:var(--c)}
+.cap{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.cap h3{margin:0;font-size:20px;font-weight:800;color:var(--c);line-height:1.2}.cap span{font-size:14px;font-weight:600}
+.goi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.the{background:var(--n);border-radius:20px;padding:10px 8px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;font-size:14px;line-height:1.25;border:4px solid transparent}
+.the img{width:min(96px,80%);aspect-ratio:1}.the b{font-size:17px;font-weight:800;line-height:1.1}.the.trong{border-color:var(--c)}.the small{font-size:13px;font-weight:800;color:var(--c)}
+.the.khoa img{filter:brightness(0);opacity:.2}.the.khoa{cursor:default}
+@media(max-width:620px){.goi4{grid-template-columns:repeat(2,minmax(0,1fr))}.dau h2{font-size:24px}}
+/* Trong ván */
+#van{pointer-events:none}#van button{pointer-events:auto}
+.hud{display:flex;align-items:flex-start;gap:10px}.hud .nut{min-height:52px}
+.bang span{white-space:nowrap}.bang{background:rgba(255,246,227,.94);border-radius:20px;padding:6px 16px;display:flex;align-items:center;gap:12px;min-height:52px;font-weight:800;font-size:clamp(16px,var(--u),20px);margin-inline:auto}.bang i{display:flex;gap:2px}.bang i svg{width:clamp(24px,3vw,34px)}
+.bang .con{display:flex;align-items:center;gap:6px;font-size:1.25em}.bang .con img{width:34px;height:34px}
+#khay{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(6px,1vw,12px);padding-inline:12px}
+#khay button{width:clamp(52px,min(8.4vw,13vh),84px);aspect-ratio:1;border-radius:20px;background:var(--n);border:4px solid rgba(255,255,255,.85);position:relative;display:grid;place-items:center;transition:transform .12s}
+#khay img{width:88%}#khay button[aria-pressed=true]{border-color:var(--vang);transform:translateY(-10px);box-shadow:0 0 0 4px #7a2030}#khay button:disabled{opacity:.4;filter:grayscale(1)}
+#khay em{position:absolute;right:-7px;top:-9px;min-width:26px;height:26px;border-radius:13px;background:var(--c);color:#fff;font-style:normal;font-weight:800;font-size:16px;line-height:26px;text-align:center;border:2px solid #fff;box-sizing:content-box}
+#xoay{position:absolute;left:16px;right:16px;top:90px;text-align:center;font-weight:800;color:#fff;-webkit-text-stroke:5px #7a2030;paint-order:stroke fill;font-size:18px}@media(min-aspect-ratio:1/1){#xoay{display:none}}
+/* Hộp kết quả */
+.phu{position:absolute;inset:0;background:rgba(43,27,46,.55);display:grid;place-items:center;padding:16px;overflow:auto}
+.hop{background:var(--kem);border-radius:32px;padding:clamp(16px,3vh,30px) clamp(18px,3vw,40px);width:min(560px,100%);text-align:center;box-shadow:0 10px 0 #7a2030;animation:bat .35s cubic-bezier(.2,1.6,.4,1)}@keyframes bat{from{transform:scale(.6);opacity:0}}
+.hop h2{margin:0;font-weight:800;font-size:clamp(28px,5.4vh,44px);line-height:1.05}.hop p{margin:6px 0 0;font-size:17px;font-weight:600}
+.bs{display:flex;justify-content:center;gap:6px;margin:6px 0}.bs svg{width:clamp(66px,14vh,110px)}.bs svg:nth-child(2){margin-top:-14px}.bs svg.co{animation:sao .5s cubic-bezier(.2,1.8,.4,1) both;animation-delay:calc(var(--k)*.32s + .2s)}@keyframes sao{from{transform:scale(0) rotate(-120deg)}}
+.qua{margin:8px auto 0;border-radius:22px;padding:10px 16px;background:var(--n,#fff);display:flex;align-items:center;justify-content:center;gap:16px;text-align:left}.qua img{width:clamp(70px,15vh,110px)}.qua b{display:block;font-size:22px;font-weight:800;line-height:1.1}.qua small{font-size:14px;font-weight:800;color:var(--c)}.qua span{font-weight:600;font-size:15px}.qua.moi{animation:bat .6s .1s cubic-bezier(.2,1.7,.4,1) both}
+.hopqua{width:clamp(80px,16vh,120px);animation:lac .22s infinite alternate}@keyframes lac{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.hang{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+#bame .giay{max-width:720px;width:100%;margin-inline:auto}#bame p{font-weight:600;margin:4px 0 12px}#bame h3{margin:18px 0 0;font-size:20px;font-weight:800}#bame h3:first-child{margin-top:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="san" aria-label="Sân chơi: kéo ngón tay để bắn gối"></canvas>
+
+<section class="man" id="nha">
+  <div class="top"><button class="nut tron" id="tieng1" aria-label="Bật tắt tiếng"></button><button class="nut tron" id="mobame" aria-label="Mục ba mẹ"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/></svg></button></div>
+  <h1>Ném gối<br>diệt zombie</h1>
+  <div class="nuts"><button class="nut chinh" id="choi">Chơi thôi</button><button class="nut" id="mokho"></button></div>
+</section>
+
+<section class="man khung" id="bando" hidden>
+  <div class="dau"><button class="nut tron" data-ve="nha" aria-label="Quay lại"></button><h2>Chọn màn</h2><div class="dem" id="tongsao"></div></div>
+  <div class="tabs" id="canh" role="tablist"></div>
+  <div class="giay"><div class="luoi" id="luoi"></div></div>
+</section>
+
+<section class="man khung" id="kho" hidden>
+  <div class="dau"><button class="nut tron" data-ve="nha" aria-label="Quay lại"></button><h2>Kho gối</h2><div class="dem" id="sogoi"></div></div>
+  <div class="giay" id="dsgoi"></div>
+</section>
+
+<section class="man khung" id="bame" hidden>
+  <div class="dau"><button class="nut tron" data-ve="nha" aria-label="Quay lại"></button><h2>Ba mẹ</h2></div>
+  <div class="giay">
+    <h3>Chơi thử</h3><p>Mở hết 60 màn và 20 gối để ba mẹ xem trước. Sao và gối trong lúc chơi thử không tính cho bé.</p><button class="nut" id="thu"></button>
+    <h3>Chơi toàn màn hình trên iPad</h3><p>Mở link bằng Safari, bấm nút Chia sẻ rồi chọn Thêm vào MH chính. Tiến độ lưu riêng cho biểu tượng đó, nên thêm xong thì bé luôn mở từ biểu tượng.</p>
+    <h3>Xoá tiến độ</h3><p id="xoaghi">Sao và gối của bé đang lưu trên máy này. Xoá rồi thì không lấy lại được.</p><button class="nut" id="xoa">Xoá để chơi lại từ đầu</button>
+  </div>
+</section>
+
+<section class="man" id="van" hidden>
+  <div class="hud"><button class="nut tron" id="thoat" aria-label="Về bản đồ"></button><div class="bang"><span id="tenman"></span><i id="saohy" aria-label="Số sao đang giữ"></i><span class="con" id="con"></span></div><button class="nut tron" id="tieng2" aria-label="Bật tắt tiếng"></button><button class="nut tron" id="lai" aria-label="Chơi lại"></button></div>
+  <div id="xoay">Xoay ngang máy để chơi cho to nhé</div>
+  <div id="khay"></div>
+</section>
+
+<div class="phu" id="ketqua" hidden role="dialog" aria-modal="true"></div>
+
+<script src="matter.min.js"></script>
+<script src="loi-choi.js"></script>
+<script src="ve.js"></script>
+<script src="am-thanh.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
